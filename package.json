@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "add-member": "node scripts/add-member.js"
+    "add-member": "node scripts/add-member.js",
+    "audit:live": "node scripts/live-audit.js"
   },
   "dependencies": {
     "@builder.io/partytown": "^0.10.3",

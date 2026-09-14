@@ -1,0 +1,28 @@
+name: Weekly Production Funnel & Site Audit
+
+on:
+  schedule:
+    # Run every Sunday at 12:00 UTC (5:00 AM PST)
+    - cron: '0 12 * * 0'
+  # Enable manual 1-click trigger from GitHub Actions tab
+  workflow_dispatch:
+
+jobs:
+  production-audit:
+    name: Live Production Health & Funnel Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Live Production Audit
+        run: node scripts/live-audit.js
+        env:
+          AUDIT_DOMAIN: brandactivationnetwork.com
