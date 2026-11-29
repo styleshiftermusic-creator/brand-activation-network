@@ -23,7 +23,7 @@ export function FloatingApplyBar({ stripeLink }: FloatingApplyBarProps) {
         for (const entry of entries) {
           if (entry.target === hero) {
             // Show bar when hero is NOT visible
-            setVisible((prev) => {
+            setVisible(() => {
               const finalCtaRect = finalCta?.getBoundingClientRect();
               const finalCtaVisible = finalCtaRect && finalCtaRect.top < window.innerHeight && finalCtaRect.bottom > 0;
               if (finalCtaVisible) return false;
@@ -86,12 +86,12 @@ export function FloatingApplyBar({ stripeLink }: FloatingApplyBarProps) {
             <div className="hidden sm:flex items-center gap-3 text-sm">
               <Zap className="w-4 h-4 text-[var(--brand-secondary)]" />
               <span className="text-zinc-400">
-                <span className="text-white font-medium">Applications open</span> · 94% acceptance rate
+                <span class="text-white font-medium">Applications open</span> · 94% acceptance rate
               </span>
             </div>
             <button
               onClick={handleClick}
-              className="group flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-primary-light)] text-white font-bold text-sm rounded-full transition-all duration-300 shadow-[0_0_30px_-5px_var(--brand-glow-primary)] hover:shadow-[0_0_50px_-5px_var(--brand-glow-primary)] hover:-translate-y-0.5 sm:ml-auto"
+              className="group flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-primary-light)] text-white font-bold text-sm rounded-full transition-[transform,box-shadow,filter] duration-300 hover:shadow-[0_0_24px_-4px_var(--brand-glow-primary)] hover:brightness-105 active:scale-95"
             >
               Apply Now <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
