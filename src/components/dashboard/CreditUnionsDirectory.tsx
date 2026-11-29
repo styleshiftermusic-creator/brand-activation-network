@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import rawCreditUnions from "@/data/credit-unions.json";
 import {
   Search,
@@ -44,6 +44,18 @@ interface CreditUnionsDirectoryProps {
   compact?: boolean;
 }
 
+function loadFavorites(): number[] {
+  try {
+    const saved = localStorage.getItem("ban_cu_favorites");
+    if (!saved) return [];
+
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 export function CreditUnionsDirectory({ compact = false }: CreditUnionsDirectoryProps) {
   // State
   const [search, setSearch] = useState("");
@@ -53,22 +65,10 @@ export function CreditUnionsDirectory({ compact = false }: CreditUnionsDirectory
   const [hpReuse, setHpReuse] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [sortBy, setSortBy] = useState<"name" | "plocRate" | "creditPull">("name");
-  const [favorites, setFavorites] = useState<number[]>([]);
+  const [favorites, setFavorites] = useState<number[]>(loadFavorites);
   const [compareList, setCompareList] = useState<number[]>([]);
   const [selectedCU, setSelectedCU] = useState<CreditUnion | null>(null);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
-
-  // Load favorites from localStorage
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("ban_cu_favorites");
-      if (saved) {
-        setFavorites(JSON.parse(saved));
-      }
-    } catch {
-      // Ignore localStorage errors
-    }
-  }, []);
 
   // Save favorites to localStorage
   const toggleFavorite = (id: number, e?: React.MouseEvent) => {
@@ -201,7 +201,7 @@ export function CreditUnionsDirectory({ compact = false }: CreditUnionsDirectory
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, eligibility requirement, bureau, or strategy notes..."
-            className="w-full pl-12 pr-10 py-3.5 rounded-xl bg-black/40 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-[var(--brand-secondary-light)]/50 focus:ring-2 focus:ring-[var(--brand-secondary)]/20 transition-all"
+            className="w-full pl-12 pr-10 py-3.5 rounded-xl bg-black/40 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-[var(--brand-secondary-light[...]
           />
           {search && (
             <button
@@ -472,7 +472,7 @@ export function CreditUnionsDirectory({ compact = false }: CreditUnionsDirectory
 
       {/* ─── FLOATING COMPARE TRAY ─── */}
       {compareList.length > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-black/90 border border-white/20 backdrop-blur-2xl shadow-[0_10px_40px_rgba(0,0,0,0.8)] flex items-center gap-4 text-xs font-mono animate-fade-in">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-black/90 border border-white/20 backdrop-blur-2xl shadow-[0_10px_40px_rgba(0,0,0,0.8)] flex items-center gap-5">
           <span className="text-zinc-300 flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-[var(--brand-secondary-light)]" />
             <span>
@@ -503,7 +503,7 @@ export function CreditUnionsDirectory({ compact = false }: CreditUnionsDirectory
           onClick={() => setSelectedCU(null)}
         >
           <div
-            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[var(--brand-surface)] border border-white/15 p-6 md:p-8 flex flex-col gap-6 shadow-[0_20px_70px_rgba(0,0,0,0.9)] relative animate-fade-in text-zinc-300"
+            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[var(--brand-surface)] border border-white/15 p-6 md:p-8 flex flex-col gap-6 shadow-[0_20px_70px_rgba(0,0,0,0.9)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -635,7 +635,7 @@ export function CreditUnionsDirectory({ compact = false }: CreditUnionsDirectory
                   className="px-5 py-2.5 rounded-xl bg-[var(--brand-secondary)] text-black font-semibold text-xs font-mono uppercase tracking-wider flex items-center gap-2 hover:opacity-90 shadow-[0_0_20px_-3px_var(--brand-glow-secondary)]"
                 >
                   <span>Visit Institution</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-3 h-3" />
                 </a>
               )}
             </div>
@@ -650,7 +650,7 @@ export function CreditUnionsDirectory({ compact = false }: CreditUnionsDirectory
           onClick={() => setIsCompareOpen(false)}
         >
           <div
-            className="w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[var(--brand-surface)] border border-white/15 p-6 md:p-8 flex flex-col gap-6 shadow-[0_20px_70px_rgba(0,0,0,0.9)] relative animate-fade-in text-zinc-300"
+            className="w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[var(--brand-surface)] border border-white/15 p-6 md:p-8 flex flex-col gap-6 shadow-[0_20px_70px_rgba(0,0,0,0.9)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
